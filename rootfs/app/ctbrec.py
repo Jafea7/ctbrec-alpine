@@ -1288,9 +1288,7 @@ class CtbRec:
 
         Args:
             settings: Either a dict of key-value pairs where keys must be valid ctbrec setting keys
-                      and values must conform to expected type, or a list of ctbrec settings. For
-                      example, siteOnlineCheckConcurrency accepts a site-to-positive-integer map
-                      such as {'Stripchat': 3}.
+                      and values must conform to expected type, or a list of ctbrec settings.
                       
         Returns:
             List of server settings after updates have been applied.

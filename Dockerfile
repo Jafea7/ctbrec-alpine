@@ -9,6 +9,7 @@ ARG TARGETPLATFORM
 ARG S6_OVERLAY_VERSION=3.2.0.2
 
 ARG CTBVER
+ENV DOCKER=true
 ENV CTBVER=${CTBVER}
 ENV HOME=/app
 
@@ -24,15 +25,17 @@ RUN apk add --update --no-cache \
     openjdk21-jre-headless \
     tzdata python3 py3-urllib3 py3-requests \
     shadow 7zip && \
-    # Determine architecture for s6-overlay and driver setup
+    # Determine architecture for s6-overlay and VA-API setup
     if [ "$TARGETPLATFORM" = "linux/arm64" ]; then \
         S6_ARCH="aarch64"; \
     else \
         S6_ARCH="x86_64"; \
-        # Install Intel VA-API dependencies from community repo on AMD64
-#        apk add --no-cache \
-#            --repository=http://dl-cdn.alpinelinux.org/alpine/edge/community/ \
-#            libva libva-glx intel-media-driver libva-utils mesa-va-gallium linux-firmware-amdgpu; \
+        # Install Intel and AMD VA-API userspace drivers
+        apk add --no-cache \
+            libva \
+            libva-utils \
+            intel-media-driver \
+            mesa-va-gallium; \
     fi && \
     # Get s6-overlay tarballs
     curl -s -L -o /tmp/s6-overlay-noarch.tar.xz https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-noarch.tar.xz && \
