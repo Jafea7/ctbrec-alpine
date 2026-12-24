@@ -52,7 +52,9 @@ if [ ! -n "$LATEST_VERSION" ]; then
   if ! as_ctbrec test -e "/app/config/$CTBVER/server.json"; then
     as_ctbrec mkdir -p "/app/config/$CTBVER"
     as_ctbrec cp -n /app/defaults/server.json "/app/config/$CTBVER/"
+    # as_ctbrec cp -n /app/defaults/web-auth.json "/app/config/$CTBVER/"
     as_ctbrec chmod 764 "/app/config/$CTBVER/server.json"
+    # as_ctbrec chmod 600 "/app/config/$CTBVER/web-auth.json"
   fi
 fi
 

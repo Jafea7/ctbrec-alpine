@@ -8,12 +8,15 @@
   "bongacamsBaseUrl" : "https://bongacams.com",
   "bongaPassword" : "",
   "bongaUsername" : "",
+  "bongaTabs" : [ "female" ],
   "cam4Password" : "",
   "cam4Username" : "",
   "cam4BaseUrl" : "https://cam4.com",
   "cam4InvalidModelCheckCooldownSecs" : 86400,
+  "cam4Tabs" : [ "female" ],
   "camsodaPassword" : "",
   "camsodaUsername" : "",
+  "camsodaTabs" : [ "f" ],
   "chaturbatePassword" : "",
   "chaturbateUsername" : "",
   "chaturbateBaseUrl" : "https://chaturbate.com",
@@ -22,6 +25,7 @@
   "chaturbatePreserveWorkspace" : false,
   "v260520" : false,
   "chaturbateMsBetweenRequests" : 1500,
+  "chaturbateTabs" : [ "f" ],
   "chooseStreamQuality" : false,
   "colorAccent" : "#FFFFFF",
   "colorBase" : "#FFFFFF",
@@ -37,18 +41,48 @@
   "deleteOrphanedRecordingMetadata" : true,
   "autoCleanOrphanedMetadata" : false,
   "determineResolution" : false,
-  "disabledSites" : [ ],
+  "disabledSites" : [ "Showup.tv" ],
   "hiddenSiteTabs" : [ ],
   "downloadFilename" : "$sanitize(${modelName})_$sanitize(${siteName})_$format(${localDateTime},yyyyMMdd-HHmmss)",
-  "eventHandlers" : [ ],
+  "dreamcamTabs" : [ "girls" ],
+  "eventHandlers" : [ {
+    "id" : "8211ffd5-8660-4f0a-abcf-fd701c0f6803",
+    "name" : "Test",
+    "enabled" : false,
+    "event" : "MODEL_STATUS_CHANGED",
+    "predicates" : [ {
+      "name" : "ModelStatePredicate",
+      "type" : "ctbrec.event.ModelStatePredicate",
+      "models" : null,
+      "configuration" : {
+        "state" : "ONLINE"
+      }
+    } ],
+    "actions" : [ {
+      "name" : "Apprise notification",
+      "type" : "ctbrec.event.AppriseNotification",
+      "configuration" : {
+        "apprise.title" : "CTBRec: ${eventType}",
+        "apprise.format" : "text",
+        "apprise.body" : "${eventDescription}",
+        "apprise.tag" : "",
+        "apprise.type" : "info",
+        "apprise.authorization" : "",
+        "apprise.url" : "http://192.168.0.100:8000",
+        "apprise.key" : "ctbrec"
+      }
+    } ]
+  } ],
   "eventsSuspended" : false,
   "fastScrollSpeed" : true,
   "fc2livePassword" : "",
   "fc2liveUsername" : "",
+  "ffmpegPreset" : null,
   "ffmpegMergedDownloadArgs" : "-c:v copy -c:a copy -movflags faststart -y -f mpegts",
   "ffmpegFileSuffix" : "ts",
   "flirt4freePassword" : null,
   "flirt4freeUsername" : null,
+  "flirt4freeTabs" : [ "female" ],
   "fontFamily" : "Sans-Serif",
   "fontSize" : 14,
   "hlsdlExecutable" : "",
@@ -58,14 +92,14 @@
   "httpTimeout" : 10000,
   "httpUserAgent" : "Mozilla/5.0 (X11; Linux i686; rv:144.0) Gecko/20100101 Firefox/144.0",
   "httpUserAgentMobile" : "Mozilla/5.0 (Android 16; Mobile; rv:144.0) Gecko/144.0 Firefox/144.0",
+  "hotkeys" : { },
   "key" : null,
-  "ignoredModels" : [ ],
   "lastDownloadDir" : "",
   "livejasminBaseUrl" : "https://www.livejasmin.com",
   "livejasminBetaAcknowledged" : true,
   "livejasminPassword" : "",
   "livejasminUsername" : "",
-  "livePreviews" : false,
+  "livejasminTabs" : [ "girls", "new_girls", "boys", "new_boys", "couples", "trans" ],
   "localRecording" : true,
   "logFFmpegOutput" : false,
   "loghlsdlOutput" : false,
@@ -89,6 +123,7 @@
   "mfcPassword" : "",
   "mfcUsername" : "",
   "minimizeToTray" : false,
+  "launchWithTray" : false,
   "minimumLengthInSeconds" : 0,
   "minimumSpaceLeftInBytes" : 0,
   "monitorClipboard" : false,
@@ -103,7 +138,10 @@
   "recordedIntervalSecs" : 60,
   "stallRecoveryThresholdSecs" : 30,
   "maxStallRecoveries" : 3,
+  "streamProbeIntervalSecs" : 5,
+  "streamProbeTotalSecs" : 60,
   "siteOnlineCheckIntervalSecs" : { },
+  "siteOnlineCheckConcurrency" : { },
   "password" : "",
   "postProcessing" : "",
   "playlistRequestTimeout" : 3000,
@@ -112,7 +150,7 @@
   "postProcessingThreads" : 1,
   "postProcessors" : [ ],
   "postProcessingFlows" : [ {
-    "id" : "af923b69-a961-49ba-a611-3dbfdbd6025f",
+    "id" : "eb443b75-0c45-4f5a-a4e9-61a477862739",
     "name" : "Default (legacy)",
     "enabled" : true,
     "condition" : null,
@@ -120,7 +158,6 @@
       "type" : "ctbrec.recorder.postprocessing.Script",
       "enabled" : true,
       "config" : {
-        "script.params" : "",
         "script.executable" : "/app/dopp.sh"
       }
     }, {
@@ -155,8 +192,27 @@
         "total_size" : "4096",
         "rows" : "9"
       }
+    }, {
+      "type" : "ctbrec.recorder.postprocessing.PreviewVideo",
+      "enabled" : false,
+      "config" : {
+        "keyframe_interval" : "3",
+        "frame_rate" : "10",
+        "height" : "360"
+      }
+    }, {
+      "type" : "ctbrec.recorder.postprocessing.Apprise",
+      "enabled" : false,
+      "config" : {
+        "apprise.attachment" : "${contactSheet}",
+        "apprise.title" : "CTBRec recording finished",
+        "apprise.format" : "text",
+        "apprise.type" : "info",
+        "apprise.url" : "http://192.168.0.100:8000",
+        "apprise.key" : "ctbrec"
+      }
     } ],
-      "conditionSummary" : "always"
+    "conditionSummary" : "always"
   } ],
   "proxyHost" : null,
   "proxyPassword" : null,
@@ -184,7 +240,7 @@
   "recordingsDir" : "/app/media",
   "recordingsDirStructure" : "ONE_PER_MODEL",
   "recordLater" : [ ],
-  "recordSingleFile" : false,
+  "recordSingleFile" : true,
   "recordUntilDefaultDurationInMinutes" : 1440,
   "removeRecordingAfterPostProcessing" : false,
   "requireAuthentication" : false,
@@ -197,8 +253,10 @@
   "showActiveRecordingsInTrayFontSize" : 48,
   "showGridLinesInTables" : true,
   "showPlayerStarting" : false,
+  "showRecordings" : true,
   "showupUsername" : "",
   "showupPassword" : "",
+  "showupTabs" : [ "female" ],
   "singlePlayer" : true,
   "splitRecordings" : 0,
   "splitStrategy" : "DONT",
@@ -208,10 +266,15 @@
   "startMinimized" : false,
   "streamatePassword" : "",
   "streamateUsername" : "",
+  "streamateTabs" : [ "f,ff" ],
+  "streamrayTabs" : [ "F" ],
   "stripchatUsername" : "",
   "stripchatPassword" : "",
+  "stripchatTabs" : [ "girls" ],
   "stripchatBaseUrl" : "https://stripchat.com",
   "stripchatUseXhamster" : false,
+  "stripchatUseSuperchat" : false,
+  "stripchatVrTabs" : [ "girls" ],
   "tabOrder" : [ "BongaCams", "Cam4", "CamSoda", "Chaturbate", "DreamCam", "FC2Live", "Flirt4Free", "MyFreeCams", "Showup.tv", "Streamate", "Stripchat", "Streamray", "WinkTv", "XloveCam", "Recording", "Recordings", "Settings", "News", "Donate", "Help", "Logging" ],
   "tabsSortable" : true,
   "timeoutRecordingStartingAt" : "00:00:00",
@@ -228,10 +291,14 @@
   "windowX" : 0,
   "windowY" : 0,
   "webinterface" : true,
+  "webAuthEnabled" : true,
+  "webAuthSessionIdleMinutes" : 30,
+  "webAuthSessionAbsoluteHours" : 12,
   "webinterfaceUsername" : "ctbrec",
-  "webinterfacePassword" : "sucks",
+  "webinterfacePassword" : "rocks",
   "xlovecamUsername" : "",
   "xlovecamPassword" : "",
+  "xlovecamTabs" : [ "1" ],
   "xlovecamUsePerformerRoomStatus" : false,
   "stripchatVR" : false,
   "streamrayRecordGoalShows" : false,
@@ -259,5 +326,79 @@
     "Fq6m2TO2ZeBkRPm9" : "63359272ec90446006731c7528826689",
     "Ohi7eTRBpkAuML0l" : "b58e30df955e3bfe82a9c3daa4d54cbc"
   },
-  "mouflonKeyUrl" : "https://files.ctbrec.com/keys.json"
+  "mouflonKeyUrl" : "https://files.ctbrec.com/keys.json",
+  "chaturbateTableTabFemaleEnabled" : false,
+  "chaturbateTableTabMaleEnabled" : false,
+  "chaturbateTableTabCoupleEnabled" : false,
+  "chaturbateTableTabTransEnabled" : false,
+  "chaturbateTableTabUpdatePeriod" : 10,
+  "chaturbateTableTabStateF" : {
+    "disabledColumns" : [ ],
+    "columnIds" : [ ],
+    "columnWidths" : [ ],
+    "filter" : "",
+    "sortColumn" : "",
+    "sortType" : ""
+  },
+  "chaturbateTableTabStateM" : {
+    "disabledColumns" : [ ],
+    "columnIds" : [ ],
+    "columnWidths" : [ ],
+    "filter" : "",
+    "sortColumn" : "",
+    "sortType" : ""
+  },
+  "chaturbateTableTabStateC" : {
+    "disabledColumns" : [ ],
+    "columnIds" : [ ],
+    "columnWidths" : [ ],
+    "filter" : "",
+    "sortColumn" : "",
+    "sortType" : ""
+  },
+  "chaturbateTableTabStateS" : {
+    "disabledColumns" : [ ],
+    "columnIds" : [ ],
+    "columnWidths" : [ ],
+    "filter" : "",
+    "sortColumn" : "",
+    "sortType" : ""
+  },
+  "camsodaTableTabFemaleEnabled" : false,
+  "camsodaTableTabMaleEnabled" : false,
+  "camsodaTableTabCoupleEnabled" : false,
+  "camsodaTableTabTransEnabled" : false,
+  "camsodaTableTabUpdatePeriod" : 10,
+  "camsodaTableTabStateF" : {
+    "disabledColumns" : [ ],
+    "columnIds" : [ ],
+    "columnWidths" : [ ],
+    "filter" : "",
+    "sortColumn" : "",
+    "sortType" : ""
+  },
+  "camsodaTableTabStateM" : {
+    "disabledColumns" : [ ],
+    "columnIds" : [ ],
+    "columnWidths" : [ ],
+    "filter" : "",
+    "sortColumn" : "",
+    "sortType" : ""
+  },
+  "camsodaTableTabStateC" : {
+    "disabledColumns" : [ ],
+    "columnIds" : [ ],
+    "columnWidths" : [ ],
+    "filter" : "",
+    "sortColumn" : "",
+    "sortType" : ""
+  },
+  "camsodaTableTabStateT" : {
+    "disabledColumns" : [ ],
+    "columnIds" : [ ],
+    "columnWidths" : [ ],
+    "filter" : "",
+    "sortColumn" : "",
+    "sortType" : ""
+  }
 }
