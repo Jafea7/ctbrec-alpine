@@ -10,6 +10,31 @@ PGID=${PGID:-1000}
 groupmod -o -g "$PGID" ctbrec
 usermod -o -u "$PUID" ctbrec
 
+# Grant CTBRec access to available GPU render devices.
+# Device group IDs are inherited from the Docker host.
+echo "$(date '+%T.%3N') [init - GPU permissions]"
+
+for device in /dev/dri/renderD*; do
+    [ -c "$device" ] || continue
+
+    DEVICE_GID=$(stat -c '%g' "$device")
+
+    # Reuse an existing group with this GID, or create one.
+    GROUP_NAME=$(getent group "$DEVICE_GID" | cut -d: -f1)
+
+    if [ -z "$GROUP_NAME" ]; then
+        GROUP_NAME="gpu-${DEVICE_GID}"
+        addgroup -g "$DEVICE_GID" "$GROUP_NAME"
+    fi
+
+    # Add CTBRec to the device's group if necessary.
+    if ! id -G ctbrec | tr ' ' '\n' | grep -qx "$DEVICE_GID"; then
+        addgroup ctbrec "$GROUP_NAME"
+    fi
+
+    echo "GPU: $device (GID=$DEVICE_GID, group=$GROUP_NAME)"
+done
+
 # The application tree is part of the image, not a user volume.  Repair its
 # ownership after applying PUID/PGID and make the bundled helper scripts
 # executable.  Config and media are deliberately excluded: they may be bind
